@@ -989,38 +989,118 @@
                 </div>
             </section>
 
-            <!-- Game Section -->
-            
-        <section id="gameSection" class="hidden mb-12">
-            <div class="flex items-center justify-center mb-6">
-                <div class="bg-pink-100 p-3 rounded-full mr-3">
-                    <i class="fas fa-puzzle-piece text-2xl text-pink-600"></i>
-                </div>
-                <h2 class="text-2xl font-bold text-pink-600">Game Seru</h2>
-            </div>
-            <p class="text-gray-600 text-center mb-6">Pilih game yang ingin kamu mainkan!</p>
+<!-- Game Section -->
+<section id="gameSection" class="hidden mb-12">
+  <div class="flex items-center justify-center mb-6">
+    <div class="bg-pink-100 p-3 rounded-full mr-3">
+      <i class="fas fa-puzzle-piece text-2xl text-pink-600"></i>
+    </div>
+    <h2 class="text-2xl font-bold text-pink-600">Game Seru</h2>
+  </div>
+  <p class="text-gray-600 text-center mb-6">Pilih game yang ingin kamu mainkan!</p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
-                <a href="https://wordwall.net/embed/974be7c69c654daf804f7000ecd30947?themeId=21&templateId=68&fontStackId=0"
-                   target="_blank" rel="noopener noreferrer"
-                   class="bg-green-500 hover:bg-green-600 text-white font-bold py-6 rounded-2xl shadow-lg flex flex-col items-center justify-center">
-                    <i class="fas fa-search text-3xl mb-2"></i>
-                    Mencari Sapi
-                </a>
-                <a href="https://wordwall.net/embed/688d3fdb309c4499bdccd66e772053b3?themeId=22&templateId=5&fontStackId=0"
-                   target="_blank" rel="noopener noreferrer"
-                   class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-6 rounded-2xl shadow-lg flex flex-col items-center justify-center">
-                    <i class="fas fa-image text-3xl mb-2"></i>
-                    Tebak Gambar
-                </a>
-                <a href="https://wordwall.net/embed/716d099806b04566ad895ac82a1a9c1a?themeId=45&templateId=49&fontStackId=0"
-                   target="_blank" rel="noopener noreferrer"
-                   class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-6 rounded-2xl shadow-lg flex flex-col items-center justify-center">
-                    <i class="fas fa-route text-3xl mb-2"></i>
-                    Labirin
-                </a>
-            </div>
-        </section>
+  <!-- 3 Game dari Wordwall -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 mb-12">
+    <a href="https://wordwall.net/embed/974be7c69c654daf804f7000ecd30947?themeId=21&templateId=68&fontStackId=0"
+       target="_blank" rel="noopener noreferrer"
+       class="bg-green-500 hover:bg-green-600 text-white font-bold py-6 rounded-2xl shadow-lg flex flex-col items-center justify-center">
+      <i class="fas fa-search text-3xl mb-2"></i>
+      Mencari Sapi
+    </a>
+    <a href="https://wordwall.net/embed/688d3fdb309c4499bdccd66e772053b3?themeId=22&templateId=5&fontStackId=0"
+       target="_blank" rel="noopener noreferrer"
+       class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-6 rounded-2xl shadow-lg flex flex-col items-center justify-center">
+      <i class="fas fa-image text-3xl mb-2"></i>
+      Tebak Gambar
+    </a>
+    <a href="https://wordwall.net/embed/716d099806b04566ad895ac82a1a9c1a?themeId=45&templateId=49&fontStackId=0"
+       target="_blank" rel="noopener noreferrer"
+       class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-6 rounded-2xl shadow-lg flex flex-col items-center justify-center">
+      <i class="fas fa-route text-3xl mb-2"></i>
+      Labirin
+    </a>
+  </div>
+
+  <!-- Game Mencocokkan Kartu -->
+  <div class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+    <div class="flex items-center justify-center mb-4">
+      <div class="bg-pink-100 p-3 rounded-full mr-3">
+        <i class="fas fa-puzzle-piece text-2xl text-pink-600"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-pink-600">Permainan Mencocokkan Kartu</h2>
+    </div>
+    <p class="text-gray-600 text-center mb-6">
+      Temukan pasangan kartu yang cocok untuk mendapatkan poin!
+    </p>
+
+    <div class="flex justify-center mb-6">
+      <button id="startGameBtn"
+        class="btn-secondary text-white font-bold py-3 px-6 rounded-lg flex items-center">
+        <i class="fas fa-play mr-2"></i>
+        Mulai Permainan
+      </button>
+    </div>
+
+    <div id="gameBoard" class="flex flex-wrap justify-center mb-8">
+      <!-- Game cards will be inserted here -->
+    </div>
+
+    <div class="bg-indigo-50 rounded-xl p-4 mb-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center mb-3 md:mb-0">
+          <div class="flex items-center mr-4">
+            <i class="fas fa-star text-yellow-500 mr-2"></i>
+            <p class="text-gray-700">
+              Skor: <span id="currentScore" class="font-bold text-indigo-600">0</span>
+            </p>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-hourglass-half text-indigo-500 mr-2"></i>
+            <p class="text-gray-700">
+              Waktu: <span id="gameTimer" class="font-bold text-indigo-600">60</span> detik
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-check-double text-green-500 mr-2"></i>
+          <p class="text-gray-700">
+            Pasangan ditemukan:
+            <span id="pairsFound" class="font-bold text-indigo-600">0</span>/
+            <span id="totalPairs" class="font-bold text-indigo-600">0</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-4">
+      <div class="flex items-center justify-center mb-4">
+        <i class="fas fa-trophy text-yellow-500 mr-2"></i>
+        <h3 class="text-xl font-bold text-indigo-600">Papan Peringkat</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full bg-white rounded-lg overflow-hidden">
+          <thead class="bg-indigo-100">
+            <tr>
+              <th class="px-4 py-3 text-left text-indigo-600">
+                <i class="fas fa-medal mr-1"></i> Peringkat
+              </th>
+              <th class="px-4 py-3 text-left text-indigo-600">
+                <i class="fas fa-user mr-1"></i> Nama
+              </th>
+              <th class="px-4 py-3 text-left text-indigo-600">
+                <i class="fas fa-star mr-1"></i> Skor
+              </th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <!-- Leaderboard entries will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
     
         </div>
 
